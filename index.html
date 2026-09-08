@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOCES DEL DEhRON | Restaurando señal</title>
+<meta name="description" content="Registro de audio recuperado del archivo Dehron.">
+<meta name="theme-color" content="#05050a">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/icons/icon-16.png">
+    <link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/entrada.css">
+</head>
+<body>
+
+<div id="atmosphere"></div>
+<div id="cursor"></div>
+
+<main id="gate">
+    <h1 class="title" id="title">VOCES DEL <span class="dh">DEhRON</span></h1>
+    <p class="sub">Registro de audio recuperado</p>
+
+    <canvas id="wave" width="1040" height="116" aria-hidden="true"></canvas>
+
+    <div class="meter">
+        <span class="meter-dot"></span>
+        <span id="meter-text">Restaurando señal</span>
+    </div>
+
+    <ul id="log"></ul>
+</main>
+
+<a class="enter" id="enter" href="podcast.html">Entrar ahora</a>
+
+<noscript>
+    <style>#gate .meter,#log{display:none}</style>
+</noscript>
+
+<script src="assets/js/entrada.js" defer></script>
+</body>
+</html>
