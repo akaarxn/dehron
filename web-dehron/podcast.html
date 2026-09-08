@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOCES DEL DEhRON | Podcast narrativo</title>
+    <meta name="description" content="Relatos narrados dentro del universo The Dehron. Escucha episodios, expedientes recuperados y voces procedentes de lugares imposibles.">
+    <meta property="og:title" content="Voces del Dehron">
+    <meta property="og:description" content="Relatos narrados dentro del universo The Dehron.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/icons/icon-16.png">
+    <link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/podcast.css">
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="nav">
+    <div class="nav-right">
+        <a href="#episodios" class="nav-link">Episodios</a>
+        <a href="archivo.html" class="nav-cta">El archivo →</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <!-- Cinematic background -->
+    <div class="hero-bg">
+        <img src="assets/img/portadas/podcast.jpg" class="hero-bg-img" id="heroBgImg" alt="">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-bg-glow"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="eyebrow">Podcast narrativo</div>
+            <h1 class="hero-headline">
+                VOCES DEL<br><em>DEhRON</em>
+            </h1>
+            <p class="hero-sub">
+                Relatos conectados dentro de un único universo.
+            </p>
+            <div class="hero-ctas">
+                <a href="#episodios" class="btn-primary" id="scrollBtn">
+                    Escuchar episodios
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="archivo.html" class="btn-ghost">Volver al archivo</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-item-val">02</div>
+                    <div class="stat-item-lbl">Episodios</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-item-val"><em style="font-style:italic;color:var(--accent)">∞</em></div>
+                    <div class="stat-item-lbl">Universo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cover art -->
+        <div class="hero-cover-aside">
+            <img src="assets/img/portadas/podcast.jpg" alt="Portada Voces del Dehron" id="heroCover">
+        </div>
+    </div>
+
+    <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<div class="signal-band">
+    <div class="signal-band-inner">
+        <div class="signal-left">
+            <div class="signal-rec">
+                <span class="signal-rec-dot"></span>
+                <span class="signal-rec-label">EN EMISIÓN</span>
+            </div>
+            <div class="signal-title">TRANSMISIÓN ACTIVA</div>
+        </div>
+        <div class="signal-viz" id="signalViz"></div>
+        <div class="signal-right">
+            <div class="signal-meta">
+                <span class="signal-meta-label">EXPEDIENTE</span>
+                <span class="signal-meta-val" id="sigExp">001</span>
+            </div>
+            <div class="signal-meta">
+                <span class="signal-meta-label">FRECUENCIA</span>
+                <span class="signal-meta-val" id="sigFreq">---.--</span>
+            </div>
+            <div class="signal-meta">
+                <span class="signal-meta-label">ESTADO</span>
+                <span class="signal-meta-val signal-status">ONLINE</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="episodes-section" id="episodios">
+    <div class="section-header">
+        <div class="section-eyebrow">Expedientes recuperados</div>
+        <h2 class="section-title">Relatos publicados</h2>
+    </div>
+
+    <!-- REPRODUCTOR TRANSMISIÓN INICIAL -->
+    <div class="init-player">
+        <div class="init-player-top">
+            <button class="init-play-btn" id="pBtn" aria-label="Reproducir transmisión inicial">
+                <svg width="18" height="18" viewBox="0 0 18 18" id="pIcon">
+                    <polygon points="5,3 15,9 5,15" fill="currentColor"/>
+                </svg>
+            </button>
+            <div class="init-player-meta">
+                <div class="init-player-tag">
+                    <span class="init-tag-dot" id="pDot"></span>
+                    <span class="init-tag-label">Transmisión inicial</span>
+                </div>
+                <div class="init-player-title">Bienvenido al archivo</div>
+                <div class="init-player-sub">Registro 00 · Voces del Dehron</div>
+            </div>
+            <span class="init-time-right" id="pTimeR">0:00</span>
+        </div>
+
+        <div id="initWave"></div>
+
+        <div class="init-time-row">
+            <span id="pTimeCur">0:00</span>
+            <span id="pTimeTot">0:20</span>
+        </div>
+
+        <a href="https://open.spotify.com/episode/0bk78okd99TfHHcYAR8OXL?si=EkJUV-MPT32gK7UubxmlMQ" target="_blank" rel="noopener" class="init-ext-link">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Escuchar en Spotify
+        </a>
+        <div class="init-player-line"></div>
+    </div>
+
+    <div class="episodes-grid">
+
+        <!-- EPISODIO 01 — PUBLICADO -->
+        <div class="ep-card published" data-card>
+            <span class="ep-num">01</span>
+            <div class="ep-status-pill active"><span class="pill-dot"></span>Publicado</div>
+            <div class="ep-label">Capítulo 01</div>
+            <div class="ep-title">Encuentro Único</div>
+            <p class="ep-desc">Una noche tormentosa. Una figura en la oscuridad. Un cuaderno que no debería existir. El primer expediente del archivo está disponible.</p>
+            <div class="ep-actions">
+                <a href="https://open.spotify.com/episode/2gp1emzX6nP5VekSfVL6bd?si=53bedc3c0cd541b6" target="_blank" rel="noopener" class="ep-btn">
+                    Escuchar
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="ep-sep"></div>
+                <a href="assets/relatos/01-encuentro-unico.pdf" download class="ep-btn-read">
+                    Leer
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- EPISODIO 02 — PUBLICADO -->
+        <div class="ep-card published" data-card>
+            <span class="ep-num">02</span>
+            <div class="ep-status-pill active"><span class="pill-dot"></span>Publicado</div>
+            <div class="ep-label">Capítulo 02</div>
+            <div class="ep-title">Nunca Amaneció</div>
+            <p class="ep-desc">Un escritor solo, una novela sin final y una habitación que nunca debió abrirse. A veces la última página se escribe con sangre. El segundo expediente del archivo está disponible.</p>
+            <div class="ep-actions">
+                <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=e973b77debf34edd" target="_blank" rel="noopener" class="ep-btn">
+                    Escuchar
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="ep-sep"></div>
+                <a href="assets/relatos/02-nunca-amanecio.pdf" download class="ep-btn-read">
+                    Leer
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- EPISODIO 03 — PUBLICADO -->
+        <div class="ep-card published" data-card>
+            <span class="ep-num">03</span>
+            <div class="ep-status-pill active"><span class="pill-dot"></span>Publicado</div>
+            <div class="ep-label">Capítulo 03</div>
+            <div class="ep-title">Pintura al Óleo</div>
+            <p class="ep-desc">Un bosque olvidado, unos óleos malditos y una verdad que nunca debió ser descubierta. A veces, el futuro ya está pintado.</p>
+            <div class="ep-actions">
+                <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=ea4fdbd367fd41ad" target="_blank" rel="noopener" class="ep-btn">
+                    Escuchar
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <div class="ep-sep"></div>
+                <a href="assets/relatos/03-pintura-al-oleo.pdf" download class="ep-btn-read">
+                    Leer
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="cover-modal-backdrop" id="coverModalBackdrop">
+    <div class="cover-modal">
+        <button class="cover-modal-close" id="coverModalClose" aria-label="Cerrar">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="cover-modal-img">
+            <img id="coverModalImg" alt="" decoding="async">
+        </div>
+        <div class="cover-modal-info">
+            <div class="ep-status-pill active" id="coverModalPill"><span class="pill-dot"></span>Publicado</div>
+            <div class="ep-label" id="coverModalLabel">Capítulo 01</div>
+            <div class="ep-title" id="coverModalTitle">Título</div>
+            <p class="ep-desc" id="coverModalDesc">Descripción.</p>
+            <div class="ep-actions" id="coverModalActions"></div>
+        </div>
+    </div>
+</div>
+
+<section class="platforms-section">
+    <div class="platforms-eyebrow">Disponible en</div>
+    <h2 class="platforms-title">Plataformas</h2>
+    <div class="platforms-grid">
+        <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=c058320bba66421e" target="_blank" rel="noopener" class="platform-card" data-platform>
+            <div class="platform-icon" style="background:rgba(30,215,96,.1)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#1ED760">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="platform-name">Spotify</div>
+            </div>
+        </a>
+
+        <a href="https://podcasts.apple.com/es/podcast/voces-del-dehron/id1896825688" target="_blank" rel="noopener" class="platform-card" data-platform>
+            <div class="platform-icon" style="background:rgba(175,82,222,.12)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#AE52DE">
+                    <path d="M12.003 0C5.374 0 0 5.374 0 12.003 0 18.63 5.374 24 12.003 24 18.63 24 24 18.63 24 12.003 24 5.374 18.629 0 12.003 0zm.69 14.956c-.074.415-.68.415-.754 0l-.413-2.34c-.064-.367-.267-.693-.563-.918a3.87 3.87 0 0 1-1.537-3.095c0-2.147 1.74-3.888 3.887-3.888 2.147 0 3.888 1.74 3.888 3.888 0 1.255-.601 2.37-1.536 3.095a1.493 1.493 0 0 0-.563.918l-.41 2.34zm.62 2.913a1.315 1.315 0 0 1-2.628 0v-.594a1.315 1.315 0 0 1 2.628 0v.594z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="platform-name">Apple Podcasts</div>
+            </div>
+        </a>
+    </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<div class="manifesto">
+    <div class="manifesto-glow"></div>
+    <div class="manifesto-inner" data-manifesto>
+        <div class="manifesto-quote">
+            "VOCES del DEhRON es un <span>podcast de historias</span> conectadas dentro de un único universo."
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-brand">VOCES DEL DEhRON</div>
+            <p class="footer-tagline">Un universo. Señales que no llegan por accidente.</p>
+            <div class="footer-platforms">
+                <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=c058320bba66421e" target="_blank" rel="noopener" class="footer-platform-btn">
+                    <div class="fp-icon" style="background:rgba(30,215,96,.1)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#1ED760">
+                            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                        </svg>
+                    </div>
+                    Escuchar en Spotify
+                </a>
+                <a href="https://podcasts.apple.com/es/podcast/voces-del-dehron/id1896825688" target="_blank" rel="noopener" class="footer-platform-btn">
+                    <div class="fp-icon" style="background:rgba(175,82,222,.12)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#AE52DE">
+                            <path d="M12.003 0C5.374 0 0 5.374 0 12.003 0 18.63 5.374 24 12.003 24 18.63 24 24 18.63 24 12.003 24 5.374 18.629 0 12.003 0zm.69 14.956c-.074.415-.68.415-.754 0l-.413-2.34c-.064-.367-.267-.693-.563-.918a3.87 3.87 0 0 1-1.537-3.095c0-2.147 1.74-3.888 3.887-3.888 2.147 0 3.888 1.74 3.888 3.888 0 1.255-.601 2.37-1.536 3.095a1.493 1.493 0 0 0-.563.918l-.41 2.34zm.62 2.913a1.315 1.315 0 0 1-2.628 0v-.594a1.315 1.315 0 0 1 2.628 0v.594z"/>
+                        </svg>
+                    </div>
+                    Apple Podcasts
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <div class="footer-col-title">Nota del archivo</div>
+            <div class="footer-disclaimer-block">
+                <span>// PROYECTO INDEPENDIENTE</span>
+                <span>// DESARROLLADO POR 2 PERSONAS</span>
+                <span>&nbsp;</span>
+                <span>Parte del contenido visual</span>
+                <span>y técnico puede apoyarse</span>
+                <span>en inteligencia artificial.</span>
+                <span>&nbsp;</span>
+                <span>Las historias y el universo</span>
+                <span>creativo son originales.</span>
+            </div>
+        </div>
+
+        <div>
+            <div class="footer-col-title">Seguir el archivo</div>
+            <div class="footer-social-links">
+                <a href="https://www.instagram.com/thedehron" target="_blank" rel="noopener" class="footer-social-link">
+                    <span>Instagram</span>
+                    <span class="social-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span class="footer-copy">© 2026 The Dehron. Todos los derechos reservados.</span>
+        <span class="footer-signal-tag">SEÑAL ACTIVA // EXPEDIENTE 001 // UNIVERSO THE DEHRON</span>
+    </div>
+</footer>
+
+<script src="assets/js/podcast.js" defer></script>
+</body>
+</html>
