@@ -1,46 +1,98 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOCES DEL DEhRON | Restaurando señal</title>
-<meta name="description" content="Registro de audio recuperado del archivo Dehron.">
-<meta name="theme-color" content="#05050a">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/icon-32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/icons/icon-16.png">
-    <link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEhRON</title>
+<meta name="description" content="Relatos de terror y misterio que ocurren en el mismo mundo. Para leer o escuchar.">
+<meta property="og:title" content="DEhRON">
+<meta property="og:description" content="Relatos de terror y misterio que ocurren en el mismo mundo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thedehron.com/">
+<meta property="og:image" content="https://thedehron.com/assets/img/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/marca.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/entrada.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<div id="atmosphere"></div>
-<div id="cursor"></div>
+<header class="portada">
+  <div class="portada-texto">
+    <h1>DEhRON</h1>
+    <p class="lema">Relatos de un mismo universo ficticio.</p>
+  </div>
 
-<main id="gate">
-    <h1 class="title" id="title">VOCES DEL <span class="dh">DEhRON</span></h1>
-    <p class="sub">Registro de audio recuperado</p>
+  <div class="hilo" aria-hidden="true"><span></span></div>
+</header>
 
-    <canvas id="wave" width="1040" height="116" aria-hidden="true"></canvas>
+<main>
 
-    <div class="meter">
-        <span class="meter-dot"></span>
-        <span id="meter-text">Restaurando señal</span>
-    </div>
+  <section class="intro revelar">
+    <p>Los relatos no siguen un orden cronológico: puedes empezar por el que quieras.</p>
+    <p>De todos hay también una narración en audio.</p>
+  </section>
 
-    <ul id="log"></ul>
+  <ol class="lista">
+
+    <li class="relato revelar">
+      <span class="num" aria-hidden="true">I</span>
+      <h2>Encuentro Único</h2>
+      <div class="detalle">
+        <p class="sinopsis">Una noche de tormenta y un cuaderno que no debería existir.</p>
+        <p class="acciones">
+          <a href="assets/relatos/encuentro-unico.pdf" target="_blank" rel="noopener">Leer relato</a>
+          <a href="https://open.spotify.com/episode/2gp1emzX6nP5VekSfVL6bd?si=53bedc3c0cd541b6" target="_blank" rel="noopener">Escuchar</a>
+        </p>
+      </div>
+    </li>
+
+    <li class="relato revelar">
+      <span class="num" aria-hidden="true">II</span>
+      <h2>Nunca Amaneció</h2>
+      <div class="detalle">
+        <p class="sinopsis">Una novela sin final y una habitación que nunca debió abrirse.</p>
+        <p class="acciones">
+          <a href="assets/relatos/nunca-amanecio.pdf" target="_blank" rel="noopener">Leer relato</a>
+          <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=e973b77debf34edd" target="_blank" rel="noopener">Escuchar</a>
+        </p>
+      </div>
+    </li>
+
+    <li class="relato revelar">
+      <span class="num" aria-hidden="true">III</span>
+      <h2>Pintura al Óleo</h2>
+      <div class="detalle">
+        <p class="sinopsis">Un bosque olvidado y unos óleos que nadie reclama.</p>
+        <p class="acciones">
+          <a href="assets/relatos/pintura-al-oleo.pdf" target="_blank" rel="noopener">Leer relato</a>
+          <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=ea4fdbd367fd41ad" target="_blank" rel="noopener">Escuchar</a>
+        </p>
+      </div>
+    </li>
+
+  </ol>
+
+  <section class="escuchar revelar">
+    <p>Las narraciones se publican como <span class="marca-audio">VOCES DEL DEhRON</span>.</p>
+    <p class="enlaces">
+      <a href="https://open.spotify.com/show/033o6jOwSmAS9ZO585Mr4I?si=c058320bba66421e" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://podcasts.apple.com/es/podcast/voces-del-dehron/id1896825688" target="_blank" rel="noopener">Apple Podcasts</a>
+    </p>
+  </section>
+
 </main>
 
-<a class="enter" id="enter" href="podcast.html">Entrar ahora</a>
+<footer>
+  <p class="pie">
+    <span>© 2026 DEhRON</span>
+    <a href="https://www.instagram.com/thedehron" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://aaronalcaide.me" target="_blank" rel="noopener">Aarón Alcaide</a>
+  </p>
+</footer>
 
-<noscript>
-    <style>#gate .meter,#log{display:none}</style>
-</noscript>
-
-<script src="assets/js/entrada.js" defer></script>
+<script src="assets/js/vida.js" defer></script>
 </body>
 </html>
